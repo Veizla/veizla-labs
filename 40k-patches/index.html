@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>40K Balance Update — December 2026</title>
+<meta name="claude:search" content="A Veizla-branded tracker of the Warhammer 40,000 balance update of 9 December 2026. It lists every points change marked green or red in the Munitorum Field Manual v1.7 and the red-marked rules changes from the new faction packs, faction by faction. Dark esports styling with a diverging bar overview, search and filters for cheaper, pricier or rules changes. Also known as a patch notes or points changes summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tournament desk patch notes — fast to scan, exact numbers, no fluff
+   IDEA: a Veizla event page turned balance dataslate: dark UI, cards, green/red markers like the MFM
+   PICTURE: diverging bars for all 30 factions (cheaper left, pricier right) that double as navigation
+   COLOUR and TYPE: Veizla near-black #060606, card #181818, emerald #00d492 = cheaper, coral #ff6467 = pricier; Inter 800/500
+   LAYOUT: brand bar, finding + figures, faction chart, sticky search, then one card per faction: points | faction pack */
+:root{color-scheme:dark;--bg:#060606;--panel:#0e0e0e;--card:#151515;--line:#262626;--ink:#fafafa;--mute:#a1a1a1;--dim:#737373;--grn:#00d492;--grn2:#00b96d;--red:#ff6467;--amb:#f5b84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,h4,h5{margin:0;font-weight:800;line-height:1.1;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.up{color:var(--red)}.down{color:var(--grn)}.mixed{color:var(--amb)}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--line);background:#000}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.logo{height:22px;width:auto;fill:#fefffe}
+.top .tag{color:var(--mute);font-size:14px;border-left:1px solid var(--line);padding-left:14px}
+.top .go{margin-left:auto;font-size:14px;font-weight:600;color:#000;background:var(--grn2);border-radius:8px;padding:8px 14px;text-decoration:none}
+.hero{padding:clamp(28px,5vw,56px) 0 20px;background:radial-gradient(900px 340px at 85% -10%,rgba(0,185,109,.16),transparent 70%)}
+.hero p.when{color:var(--grn);font-weight:600;margin:0 0 12px;font-size:15px}
+.hero h1{font-size:clamp(30px,4.4vw,50px);max-width:20ch;letter-spacing:-.02em}
+.hero .lede{color:var(--mute);max-width:64ch;margin:16px 0 0;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1}
+.stat span{display:block;color:var(--mute);font-size:13px;margin-top:6px;line-height:1.3}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top"><div class="wrap">
+  <svg class="logo" viewBox="0 0 1440 360" role="img" aria-label="Veizla"><path  d="M 11.5,19.5 C 62.0718,19.1694 112.572,19.5027 163,20.5C 172.167,36.8333 181.333,53.1667 190.5,69.5C 164.833,70.1667 139.167,70.8333 113.5,71.5C 139.1,117.756 165.1,163.756 191.5,209.5C 227.507,146.824 263.007,83.824 298,20.5C 322.434,19.173 346.934,19.173 371.5,20.5C 312.213,126.909 252.547,233.076 192.5,339C 191.551,339.617 190.718,339.451 190,338.5C 130.244,232.26 70.7436,125.927 11.5,19.5 Z"/><path  d="M 408.5,19.5 C 455.5,19.5 502.5,19.5 549.5,19.5C 549.5,38.1667 549.5,56.8333 549.5,75.5C 509.167,75.5 468.833,75.5 428.5,75.5C 428.5,91.8333 428.5,108.167 428.5,124.5C 466.167,124.5 503.833,124.5 541.5,124.5C 541.5,143.167 541.5,161.833 541.5,180.5C 503.833,180.5 466.167,180.5 428.5,180.5C 428.5,201.5 428.5,222.5 428.5,243.5C 468.833,243.5 509.167,243.5 549.5,243.5C 549.5,262.167 549.5,280.833 549.5,299.5C 487.5,299.5 425.5,299.5 363.5,299.5C 363.333,232.833 363.5,166.166 364,99.5C 379.111,72.9402 393.945,46.2735 408.5,19.5 Z"/><path  d="M 581.5,19.5 C 604.5,19.5 627.5,19.5 650.5,19.5C 650.5,112.833 650.5,206.167 650.5,299.5C 627.5,299.5 604.5,299.5 581.5,299.5C 581.5,206.167 581.5,112.833 581.5,19.5 Z"/><path  d="M 684.5,19.5 C 752.833,19.5 821.167,19.5 889.5,19.5C 857.657,93.5212 825.324,167.355 792.5,241C 824.832,241.5 857.165,241.667 889.5,241.5C 889.5,260.833 889.5,280.167 889.5,299.5C 821.166,299.667 752.833,299.5 684.5,299C 719.961,226.577 755.295,154.077 790.5,81.5C 755.173,80.5001 719.84,80.1668 684.5,80.5C 684.5,60.1667 684.5,39.8333 684.5,19.5 Z"/><path  d="M 922.5,19.5 C 945.167,19.5 967.833,19.5 990.5,19.5C 990.5,93.5 990.5,167.5 990.5,241.5C 1027.83,241.333 1065.17,241.5 1102.5,242C 1091.5,261 1080.5,280 1069.5,299C 1020.5,299.5 971.501,299.667 922.5,299.5C 922.5,206.167 922.5,112.833 922.5,19.5 Z"/><path  d="M 1265.5,19.5 C 1267.07,19.9371 1268.24,20.9371 1269,22.5C 1321.63,114.629 1374.47,206.629 1427.5,298.5C 1384.84,299.667 1342.17,299.833 1299.5,299C 1290.5,283.333 1281.5,267.667 1272.5,252C 1290.5,251.667 1308.5,251.333 1326.5,251C 1306.21,215.581 1286.04,180.081 1266,144.5C 1236.96,196.081 1207.79,247.581 1178.5,299C 1153.83,299.833 1129.16,299.666 1104.5,298.5C 1158.43,205.636 1212.1,112.636 1265.5,19.5 Z"/></svg>
+  <span class="tag">Balance tracker</span>
+  <a class="go" href="https://veizla.gg">veizla.gg</a>
+</div></header>
+<section class="hero"><div class="wrap">
+  <p class="when">Warhammer 40,000 · update of 9 December 2026 · Munitorum Field Manual v1.7</p>
+  <h1>157 datasheets got cheaper, 118 got pricier, and 20 faction packs changed their rules</h1>
+  <p class="lede">Every points change the Munitorum Field Manual marks in green or red, and every rules change marked in red in the faction packs released today, faction by faction.</p>
+  <div class="stats">
+    <div class="stat"><b class="down">157</b><span>datasheets cheaper</span></div>
+    <div class="stat"><b class="up">118</b><span>datasheets pricier</span></div>
+    <div class="stat"><b class="mixed">7</b><span>mixed: some tiers up, some down</span></div>
+    <div class="stat"><b>27</b><span>enhancement price changes</span></div>
+    <div class="stat"><b class="down">8</b><span>detachments now cost less DP</span></div>
+    <div class="stat"><b>195</b><span>red-marked rules entries in 20 faction packs</span></div>
+  </div>
+</div></section>
+
+<style>
+.ov{padding:12px 0 36px}
+.ov h2{font-size:22px;margin-bottom:6px}
+.ov .note{color:var(--mute);font-size:14px;margin:0 0 16px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 18px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 42px;align-items:center;gap:10px;min-height:30px;text-decoration:none;border-radius:6px;padding:0 4px}
+.row:hover,.row:focus-visible{background:#1c1c1c;outline:none}
+.row .nm{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk{display:grid;grid-template-columns:1fr 1fr;height:16px;position:relative}
+.trk::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px solid #3a3a3a}
+.half{display:flex;align-items:center;gap:5px;font-size:12px;font-variant-numeric:tabular-nums}
+.half.l{justify-content:flex-end;padding-right:3px}.half.r{padding-left:3px}
+.half i{display:block;height:12px;border-radius:3px}
+.half.l i{background:var(--grn)}.half.r i{background:var(--red)}
+.half.l span{color:var(--grn)}.half.r span{color:var(--red)}
+.pk{font-size:11px;font-weight:600;color:#000;background:var(--ink);border-radius:5px;padding:1px 5px;text-align:center}
+.none{font-size:12px;color:var(--dim);grid-column:1/3;text-align:center}
+@media(max-width:860px){.rows{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row{grid-template-columns:110px minmax(0,1fr) 38px}}
+</style>
+<section class="ov"><div class="wrap">
+  <h2>Datasheets changed per faction</h2>
+  <p class="note">Each row counts the unit entries the Munitorum Field Manual marks for that faction, including shared entries such as Space Marines units in chapter lists. Click a faction to jump to it.</p>
+  <div class="key"><span><i style="background:var(--grn)"></i>cheaper</span><span><i style="background:var(--red)"></i>more expensive</span><span><b class="pk">Pack</b> faction pack updated today</span></div>
+  <div class="rows" id="chart"><p class="note">Loading 30 factions…</p></div>
+</div></section>
+
+<style>
+.bar{background:rgba(6,6,6,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line);z-index:5}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.bar input,.bar select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px}
+.bar input{flex:1 1 240px}.bar select{flex:0 1 220px}
+.bar input:focus-visible,.bar select:focus-visible,.chip:focus-visible,summary:focus-visible{outline:2px solid var(--grn);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+.chip[aria-pressed=true]{color:#000;background:var(--ink);border-color:var(--ink)}
+#status{color:var(--dim);font-size:13px;flex-basis:100%}
+</style>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Search units, enhancements, rules or factions" aria-label="Search changes" autocomplete="off">
+  <div class="chips" role="group" aria-label="Show">
+    <button class="chip" data-m="all" aria-pressed="true">All</button>
+    <button class="chip" data-m="down" aria-pressed="false">Cheaper</button>
+    <button class="chip" data-m="up" aria-pressed="false">Pricier</button>
+    <button class="chip" data-m="rules" aria-pressed="false">Rules</button>
+  </div>
+  <select id="jump" aria-label="Jump to faction"><option value="">Jump to faction…</option></select>
+  <div id="status"></div>
+</div></div>
+
+<style>
+main{padding:28px 0 60px}
+.fac{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:22px;overflow:hidden}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#141414,#0e0e0e)}
+.fh h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;margin-right:auto}
+.cnt{display:flex;gap:6px;flex-wrap:wrap}
+.cnt span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card);white-space:nowrap}
+.links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;flex-basis:100%}
+.links a{color:var(--mute);text-decoration:none;border-bottom:1px solid #3a3a3a}
+.links a:hover{color:var(--ink)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.fg>div{padding:18px 22px 22px}
+.fg>div+div{border-left:1px solid var(--line)}
+.fg.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:980px){.fg{grid-template-columns:minmax(0,1fr)}.fg>div+div{border-left:0;border-top:1px solid var(--line)}}
+h3{font-size:17px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h3 small{font-weight:500;color:var(--dim);font-size:13px}
+h4{font-size:14px;font-weight:600;color:var(--mute);margin:18px 0 8px}
+h4:first-of-type{margin-top:0}
+.empty{color:var(--dim);font-size:14px;margin:0}
+</style>
+<main><div class="wrap" id="list"></div></main>
+
+<style>
+.us{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.un{font-weight:600;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.un::before{content:"▼";font-size:11px;color:var(--grn)}
+.u.up .un::before{content:"▲";color:var(--red)}.u.mixed .un::before{content:"▲▼";color:var(--amb)}
+.dp{font-size:12px;font-weight:600;border-radius:5px;padding:1px 6px;background:#222;color:var(--mute)}
+.dp.down{background:rgba(0,212,146,.14);color:var(--grn)}.dp.up{background:rgba(255,100,103,.14);color:var(--red)}
+.ln{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-top:4px;color:var(--mute)}
+.ln .lv{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.lv s{color:var(--dim);margin-right:6px}.lv b{color:var(--ink);font-weight:600}
+.lv em{font-style:normal;font-weight:600;font-size:12px;border-radius:5px;padding:1px 6px;margin-left:8px;display:inline-block;min-width:38px;text-align:center}
+.ln.down em{background:rgba(0,212,146,.14);color:var(--grn)}.ln.up em{background:rgba(255,100,103,.14);color:var(--red)}
+details.sh{margin-top:6px}
+details.sh>summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+details.sh>summary::before{content:"+";font-weight:800;color:var(--grn);width:14px}
+details.sh[open]>summary::before{content:"–"}
+</style>
+<style>
+.pack .legal{color:var(--dim);font-size:13px;margin:-6px 0 14px}
+.wn{margin:0 0 6px;padding-left:18px;font-size:14px;color:#d4d4d4}
+.wn li{margin:3px 0}.wn li.sub{list-style:circle;margin-left:16px;color:var(--mute)}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.ent h5{font-size:15px;font-weight:600;margin-bottom:4px;line-height:1.3}
+.ent h5 mark{font-weight:600}
+.ent p{margin:4px 0;font-size:14px;color:#cfcfcf;overflow-wrap:anywhere}
+.ent p.gap{color:var(--dim);margin:0}
+.ent .pg{color:var(--dim);font-size:12px;font-weight:500;margin-left:6px}
+mark{background:rgba(255,100,103,.13);color:#ff8d8f;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.secnew{font-size:11px;font-weight:600;color:#ff8d8f;background:rgba(255,100,103,.13);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding:28px 0 48px}
+footer p{max-width:90ch;margin:0 0 8px}
+footer a{color:var(--mute)}
+</style>
+<footer><div class="wrap">
+  <p><b style="color:var(--mute)">Sources.</b> Points: the green and red change markers in the <a href="https://40k-rules.warhammer-community.com/en">Munitorum Field Manual v1.7</a>, read on 9 December 2026 with Legends shown. Green means cheaper, red means more expensive; a red price without a previous value is a newly added price tier. The purple “Updated” tags are not included.</p>
+  <p>Rules: the 20 faction packs under “Recently added” on <a href="https://www.warhammer-community.com/en-gb/downloads/warhammer-40000/">Warhammer Community downloads</a> (9 December 2026). For each pack: the full “What’s new?” list, plus every Rules Updates and FAQ entry with red-marked text, shown with its headline and the red text highlighted. Red elsewhere in the packs is stratagem styling and is left out. Chaos Daemons lists its rule changes under “What’s new?”.</p>
+  <p>Unofficial summary by Veizla. Always check the official documents before a tournament.</p>
+</div></footer>
+
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const segs = a => (a || []).map(([t, r]) => r ? `<mark>${esc(t)}</mark>` : esc(t)).join('');
+const txt = a => (a || []).map(s => s[0]).join('');
+const sgn = n => n > 0 ? '+' + n : '−' + Math.abs(n);
+const state = { q: '', mode: 'all' };
+let D = null;
+
+function lineHtml(l, isDet) {
+  const lab = isDet ? esc(l.label) : [l.tier, l.label].filter(Boolean).map(esc).join(' · ');
+  const val = l.delta != null
+    ? `<s>${l.now - l.delta}</s><b>${l.now}</b> pts<em title="change">${sgn(l.delta)}</em>`
+    : `<b>${l.now}</b> pts<em title="Marked red with no previous value: a newly added price tier">new</em>`;
+  return `<div class="ln ${l.tone}"><span>${lab}</span><span class="lv">${val}</span></div>`;
+}
+function itemHtml(it) {
+  const isDet = it.kind === 'd';
+  const dp = isDet && it.dp != null ? `<span class="dp ${it.dpDir || ''}">${it.dp} DP${it.dpDir ? (it.dpDir === 'down' ? ' ▼' : ' ▲') : ''}</span>` : '';
+  const dir = isDet ? (it.dpDir || it.dir) : it.dir;
+  return `<li class="u ${dir}"><div class="un">${esc(it.n)}${dp}</div>${it.lines.map(l => lineHtml(l, isDet)).join('')}</li>`;
+}
+function groupHtml(g) {
+  const list = `<ul class="us">${g.items.map(itemHtml).join('')}</ul>`;
+  if (g.shared && !state.q) return `<details class="sh"><summary>${esc(g.name)} units · ${g.items.length} shared changes</summary>${list}</details>`;
+  return `<h4>${esc(g.name)}${g.shared ? ' units (shared)' : ''}</h4>${list}`;
+}
+function packHtml(p, f) {
+  const wn = p.whatsNew.length ? `<h4>What’s new?</h4><ul class="wn">${p.whatsNew.map(w => `<li class="${w.lvl ? 'sub' : ''}">${esc(w.t)}</li>`).join('')}</ul>` : '';
+  const secs = p.sections.map(s => `<h4>${esc(s.title)}${s.newSection ? '<span class="secnew">section marked red</span>' : ''}</h4>` +
+    s.entries.map(e => `<article class="ent">${e.head.length ? `<h5>${segs(e.head)}<span class="pg">p. ${e.page}</span></h5>` : ''}` +
+      e.paras.map(pp => pp === null ? '<p class="gap">…</p>' : `<p>${segs(pp)}</p>`).join('') + '</article>').join('')).join('');
+  const none = !wn && !secs ? '<p class="empty">No matching rules changes.</p>' : '';
+  return `<h3>Faction pack v${esc(p.version)} <small>${p.entryCount} red-marked ${p.entryCount === 1 ? 'entry' : 'entries'}</small></h3>
+    <p class="legal">${esc(p.legal)} · ${p.pages} pages</p>${wn}${secs}${none}`;
+}
+function filtered(f) {
+  const q = state.q, m = state.mode;
+  const facHit = q && f.name.toLowerCase().includes(q);
+  const groups = m === 'rules' ? [] : f.groups.map(g => ({ ...g, items: g.items.map(it => {
+    let lines = it.lines;
+    if (m === 'up' || m === 'down') lines = lines.filter(l => l.tone === m);
+    const dpOk = it.dpDir && (m === 'all' || it.dpDir === m);
+    if (!lines.length && !dpOk) return null;
+    if (q && !facHit && !(it.n + ' ' + it.lines.map(l => l.label).join(' ')).toLowerCase().includes(q)) return null;
+    return { ...it, lines };
+  }).filter(Boolean) })).filter(g => g.items.length);
+  let pack = (m === 'up' || m === 'down') ? null : f.pack;
+  if (pack && q && !facHit) {
+    const hit = s => s.toLowerCase().includes(q);
+    pack = { ...pack, whatsNew: pack.whatsNew.filter(w => hit(w.t)),
+      sections: pack.sections.map(s => ({ ...s, entries: s.entries.filter(e => hit(s.title + ' ' + txt(e.head) + ' ' + e.paras.map(p => txt(p || [])).join(' '))) })).filter(s => s.entries.length) };
+    if (!pack.whatsNew.length && !pack.sections.length) pack = null;
+  }
+  return { groups, pack };
+}
+function render() {
+  let shown = 0, items = 0, rules = 0;
+  const html = D.factions.map(f => {
+    const { groups, pack } = filtered(f);
+    const nItems = groups.reduce((a, g) => a + g.items.length, 0);
+    const nRules = pack ? pack.sections.reduce((a, s) => a + s.entries.length, 0) + pack.whatsNew.length : 0;
+    const filtering = state.q || state.mode !== 'all';
+    if (filtering && !nItems && !nRules) return '';
+    shown++; items += nItems; rules += nRules;
+    const c = f.counts;
+    const chips = [c.down ? `<span class="down">▼ ${c.down} cheaper</span>` : '', c.up ? `<span class="up">▲ ${c.up} pricier</span>` : '',
+      c.mixed ? `<span class="mixed">▲▼ ${c.mixed} mixed</span>` : '', c.enh ? `<span>${c.enh} enhancement ${c.enh === 1 ? 'cost' : 'costs'}</span>` : '',
+      c.dp ? `<span class="down">${c.dp} DP ${c.dp === 1 ? 'drop' : 'drops'}</span>` : '', f.pack ? `<span>Pack v${esc(f.pack.version)}</span>` : ''].join('');
+    const pts = state.mode === 'rules' ? '' : `<div class="pts"><h3>Points <small>${nItems} ${nItems === 1 ? 'entry' : 'entries'}</small></h3>${groups.length ? groups.map(groupHtml).join('') : '<p class="empty">No points changes marked for this faction.</p>'}</div>`;
+    const pk = pack ? `<div class="pack">${packHtml(pack, f)}</div>` : (state.mode === 'all' && !state.q ? `<div class="pack"><h3>Faction pack</h3><p class="empty">No new faction pack for this faction in today’s release.</p></div>` : '');
+    const solo = !pts || !pk ? ' solo' : '';
+    return `<section class="fac" id="${esc(f.slug)}"><header class="fh"><h2>${esc(f.name)}</h2><div class="cnt">${chips}</div>
+      <div class="links"><a href="${esc(f.mfm)}">Points page ↗</a>${f.pack ? `<a href="${esc(f.pack.url)}">Faction pack PDF ↗</a>` : ''}</div></header>
+      <div class="fg${solo}">${pts}${pk}</div></section>`;
+  }).join('');
+  document.getElementById('list').innerHTML = html || '<p class="empty">No changes match your search.</p>';
+  document.getElementById('status').textContent = state.q || state.mode !== 'all'
+    ? `Showing ${items} points ${items === 1 ? 'entry' : 'entries'} and ${rules} rules ${rules === 1 ? 'item' : 'items'} in ${shown} ${shown === 1 ? 'faction' : 'factions'}`
+    : `30 factions · tap a row in the chart or use Jump to faction`;
+}
+function chart() {
+  const max = Math.max(...D.factions.map(f => Math.max(f.counts.up, f.counts.down)), 1);
+  document.getElementById('chart').innerHTML = D.factions.map(f => {
+    const c = f.counts, any = c.up || c.down || c.mixed || c.enh || c.dp;
+    const bars = any ? `<div class="half l">${c.down ? `<span>${c.down}</span><i style="width:${(c.down / max * 82).toFixed(1)}%"></i>` : ''}</div>
+      <div class="half r">${c.up ? `<i style="width:${(c.up / max * 82).toFixed(1)}%"></i><span>${c.up}</span>` : ''}</div>` : '<span class="none">No changes</span>';
+    return `<a class="row" href="#${esc(f.slug)}" title="${esc(f.name)}: ${c.down} cheaper, ${c.up} pricier"><span class="nm">${esc(f.name)}</span><div class="trk">${bars}</div>${f.pack ? '<span class="pk">Pack</span>' : '<span></span>'}</a>`;
+  }).join('');
+  document.getElementById('jump').insertAdjacentHTML('beforeend', D.factions.map(f => `<option value="${esc(f.slug)}">${esc(f.name)}</option>`).join(''));
+}
+let tmr = null;
+document.getElementById('q').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); render(); }, 140); });
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  state.mode = b.dataset.m; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render();
+}));
+document.getElementById('jump').addEventListener('change', e => {
+  const v = e.target.value; if (!v) return;
+  if (state.q || state.mode !== 'all') { state.q = ''; state.mode = 'all'; document.getElementById('q').value = ''; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.m === 'all'))); render(); }
+  location.hash = v; document.getElementById(v)?.scrollIntoView(); e.target.value = '';
+});
+const goHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) document.getElementById(id)?.scrollIntoView(); };
+window.addEventListener('hashchange', goHash);
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; chart(); render(); goHash(); })
+  .catch(err => { document.getElementById('chart').innerHTML = '<p class="note">The change data could not be loaded. Reload the page to try again.</p>'; });
+}
+</script>
+</body>
+</html>
